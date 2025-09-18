@@ -56,8 +56,8 @@ Asegúrate de tener instaladas las siguientes herramientas en tu entorno local:
    ```
 
    La API estará disponible en:  
-   - `https://localhost:7173/swagger`  
-   - `http://localhost:5017/swagger`  
+   - `https://localhost:7173/scalar/v1`  
+   - `http://localhost:5017/scalar/v1`  
 
 ---
 
