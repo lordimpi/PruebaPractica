@@ -1,0 +1,59 @@
+.full-width-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+mat-card {
+  margin: 1rem auto;
+  max-width: 900px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  color: gray;
+  font-style: italic;
+}
+
+.mat-mdc-header-row {
+  background-color: var(--mat-sys-primary);
+}
+
+.mat-mdc-header-cell {
+  font-weight: bold;
+  color: var(--mat-sys-on-primary);
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.mat-mdc-cell {
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.mat-mdc-row:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.mat-mdc-row:hover {
+  background-color: rgba(63, 81, 181, 0.08);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+
+.mat-mdc-paginator {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 0.5rem;
+}

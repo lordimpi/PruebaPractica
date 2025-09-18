@@ -37,6 +37,19 @@ builder.Services.AddOutputCache(opciones =>
     opciones.AddPolicy("largo", p => p.Expire(TimeSpan.FromHours(1)));
 });
 
+// Definir orígenes permitidos
+var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", policy =>
+    {
+        policy.WithOrigins(allowedOrigins!)
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
 //Crear BD y aplicar migraciones si es necesario
@@ -73,7 +86,7 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.UseErrorHandler();
-
+app.UseCors("CorsPolicy");
 app.UseOutputCache();
 
 app.MapControllers();
