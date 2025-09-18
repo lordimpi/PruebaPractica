@@ -6,41 +6,65 @@
 
   <mat-card-content>
     <div class="actions">
-      <button mat-raised-button color="primary" (click)="loadUsuarios()">
+      <button mat-raised-button color="primary" (click)="loadUsuarios(true)">
         Consultar Usuarios
       </button>
     </div>
 
-    <table mat-table [dataSource]="dataSource" class="mat-mdc-table mat-elevation-z2 full-width-table"
-      *ngIf="dataSource.length > 0">
+    <!-- Spinner -->
+    @if (isLoading) {
+      <div class="spinner-container">
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="50"
+          color="primary">
+        </mat-progress-spinner>
+        <p>Cargando usuarios...</p>
+      </div>
+    }
 
-      <ng-container matColumnDef="usuId">
-        <th mat-header-cell *matHeaderCellDef> ID </th>
-        <td mat-cell *matCellDef="let usuario">{{ usuario.usuId }}</td>
-      </ng-container>
+    <!-- Tabla -->
+    @if (!isLoading && dataSource.length > 0) {
+      <table mat-table [dataSource]="dataSource" class="mat-mdc-table mat-elevation-z2 full-width-table">
 
-      <ng-container matColumnDef="nombre">
-        <th mat-header-cell *matHeaderCellDef> Nombre </th>
-        <td mat-cell *matCellDef="let usuario">{{ usuario.nombre }}</td>
-      </ng-container>
+        <ng-container matColumnDef="usuId">
+          <th mat-header-cell *matHeaderCellDef> ID </th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.usuId }}</td>
+        </ng-container>
 
-      <ng-container matColumnDef="apellido">
-        <th mat-header-cell *matHeaderCellDef> Apellido </th>
-        <td mat-cell *matCellDef="let usuario">{{ usuario.apellido }}</td>
-      </ng-container>
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef> Nombre </th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.nombre }}</td>
+        </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
+        <ng-container matColumnDef="apellido">
+          <th mat-header-cell *matHeaderCellDef> Apellido </th>
+          <td mat-cell *matCellDef="let usuario">{{ usuario.apellido }}</td>
+        </ng-container>
 
-    <div class="no-data" *ngIf="dataSource.length === 0">
-      <p>No hay usuarios cargados. Pulsa "Consultar Usuarios".</p>
-    </div>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    }
+
+    <!-- Mensaje sin datos -->
+    @if (!isLoading && dataSource.length === 0) {
+      <div class="no-data">
+        <p>No hay usuarios cargados. Pulsa "Consultar Usuarios".</p>
+      </div>
+    }
   </mat-card-content>
 
-  <mat-card-actions align="end" *ngIf="dataSource.length > 0">
-    <mat-paginator [length]="totalRecords" [pageSize]="pageSize" [pageIndex]="pageIndex" [pageSizeOptions]="[5, 10, 20]"
-      (page)="onPageChange($event)">
-    </mat-paginator>
-  </mat-card-actions>
+  <!-- Paginador -->
+  @if (!isLoading && dataSource.length > 0) {
+    <mat-card-actions align="end">
+      <mat-paginator
+        [length]="totalRecords"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)">
+      </mat-paginator>
+    </mat-card-actions>
+  }
 </mat-card>
